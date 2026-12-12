@@ -35,15 +35,19 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Sync 8-bit SFX state (OFF by default)
-  useEffect(() => {
-    setSfxEnabled(sfxOn);
-  }, [sfxOn]);
+  const handleToggleSfx = () => {
+    setSfxOn((prev) => {
+      const next = !prev;
+      setSfxEnabled(next);
+      return next;
+    });
+  };
 
   const handleSelectTrack = (trackId) => {
     setBgmTrackState(trackId);
     setBgmTrack(trackId);
     if (!sfxOn) {
+      setSfxEnabled(true);
       setSfxOn(true);
     }
   };
@@ -86,7 +90,7 @@ export default function App() {
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         sfxOn={sfxOn}
-        onToggleSfx={() => setSfxOn((prev) => !prev)}
+        onToggleSfx={handleToggleSfx}
       />
 
       <main className="overflow-x-clip">

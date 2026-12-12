@@ -177,11 +177,18 @@ export function stopBgm() {
     bgmTimer = null;
   }
   bgmStep = 0;
-  if (audioCtx && bgmGain) {
-    bgmGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  if (bgmGain) {
+    try {
+      bgmGain.disconnect();
+    } catch {
+      // ignore
+    }
+    bgmGain = null;
   }
-  if (audioCtx && audioCtx.state === 'running') {
-    audioCtx.suspend().catch(() => {});
+  if (audioCtx) {
+    const ctxToClose = audioCtx;
+    audioCtx = null;
+    ctxToClose.close().catch(() => {});
   }
 }
 

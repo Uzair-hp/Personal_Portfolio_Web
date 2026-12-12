@@ -24,7 +24,9 @@ function getContext() {
 function getBgmAudio() {
   if (typeof window === 'undefined') return null;
   if (!bgmAudio) {
-    bgmAudio = new Audio('./littleroot.mp3');
+    const base = import.meta.env.BASE_URL || './';
+    bgmAudio = new Audio(`${base}littleroot.mp3`);
+    bgmAudio.preload = 'auto';
     bgmAudio.loop = true;
     bgmAudio.volume = 0.25; // 25% background volume
   }

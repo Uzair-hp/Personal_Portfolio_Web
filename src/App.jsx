@@ -35,11 +35,9 @@ export default function App() {
   }, [isDark]);
 
   const handleToggleSfx = () => {
-    setSfxOn((prev) => {
-      const next = !prev;
-      setSfxEnabled(next);
-      return next;
-    });
+    const next = !sfxOn;
+    setSfxEnabled(next);
+    setSfxOn(next);
   };
 
   // Highlight active section in GBA Start Menu on scroll

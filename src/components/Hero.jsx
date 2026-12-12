@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import DialogueBox from './DialogueBox';
 import PixelPokemon, { MAIN_POKEMON } from './PixelPokemon';
-import { playBlip, playSelect } from '../utils/sound';
+import { BGM_TRACKS, playBlip, playSelect } from '../utils/sound';
 
 /**
  * Title Screen / Hero Section
  * Features trainer title, interactive 3-main Pokémon party (Charizard, Greninja, Lucario),
  * skippable typewriter intro, "PRESS START" CTA, and "Download Resume" button.
  */
-export default function Hero({ profile }) {
+export default function Hero({ profile, sfxOn, bgmTrack, onSelectTrack }) {
   const fullText = profile.heroIntro;
   const [displayedText, setDisplayedText] = useState('');
   const [isDone, setIsDone] = useState(false);
@@ -148,6 +148,28 @@ export default function Hero({ profile }) {
             >
               ↓ DOWNLOAD RESUME
             </a>
+          </div>
+
+          {/* GBA Sound Test / Emerald BGM Jukebox */}
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-2 border-border bg-surface px-3 py-2">
+            <label
+              htmlFor="gba-bgm-select"
+              className="font-pixel-ui text-xs font-bold text-ink"
+            >
+              ♫ GBA BGM {sfxOn ? '(PLAYING)' : '(OFF)'}:
+            </label>
+            <select
+              id="gba-bgm-select"
+              value={bgmTrack}
+              onChange={(e) => onSelectTrack(e.target.value)}
+              className="border-2 border-border bg-surface-muted px-2 py-1 font-pixel-ui text-xs font-semibold text-ink"
+            >
+              {BGM_TRACKS.map((track) => (
+                <option key={track.id} value={track.id}>
+                  {track.name}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 

@@ -1,12 +1,13 @@
 /**
- * Lightweight 8-bit Web Audio API sound effects + gentle GBA town background music.
- * OFF by default; only plays when the user explicitly enables SFX (♪ ON).
+ * Lightweight 8-bit Web Audio API sound effects + 5 GBA Emerald-inspired BGM tracks.
+ * OFF by default; plays when the user enables SFX (♪ ON).
  */
 
 let audioCtx = null;
 let sfxEnabled = false;
 let bgmTimer = null;
 let bgmStep = 0;
+let currentTrackId = 'littleroot';
 
 function getContext() {
   if (typeof window === 'undefined') return null;
@@ -22,44 +23,87 @@ function getContext() {
   return audioCtx;
 }
 
-// Gentle GBA Littleroot-inspired pastoral town melody (F major, ~108 BPM)
-// Each step = 280ms; [melodyHz, bassHz] (0 = rest/hold)
-const TOWN_MELODY = [
-  [523.25, 174.61], // C5 / F3
-  [587.33, 0],      // D5
-  [659.25, 0],      // E5
-  [698.46, 261.63], // F5 / C4
-  [880.0, 0],       // A5
-  [783.99, 0],      // G5
-  [698.46, 220.0],  // F5 / A3
-  [659.25, 0],      // E5
-
-  [587.33, 196.0],  // D5 / G3
-  [659.25, 0],      // E5
-  [698.46, 0],      // F5
-  [587.33, 261.63], // D5 / C4
-  [523.25, 0],      // C5
-  [440.0, 0],       // A4
-  [523.25, 174.61], // C5 / F3
-  [0, 0],
-
-  [523.25, 174.61], // C5 / F3
-  [587.33, 0],      // D5
-  [659.25, 0],      // E5
-  [698.46, 233.08], // F5 / Bb3
-  [783.99, 0],      // G5
-  [880.0, 0],       // A5
-  [932.33, 261.63], // Bb5 / C4
-  [880.0, 0],       // A5
-
-  [783.99, 196.0],  // G5 / G3
-  [698.46, 0],      // F5
-  [659.25, 261.63], // E5 / C4
-  [587.33, 0],      // D5
-  [523.25, 174.61], // C5 / F3
-  [698.46, 0],      // F5
-  [698.46, 0],      // F5 (hold)
-  [0, 0],
+export const BGM_TRACKS = [
+  {
+    id: 'littleroot',
+    name: 'Littleroot Town',
+    tempoMs: 270,
+    leadType: 'triangle',
+    notes: [
+      [523.25, 174.61], [587.33, 0], [659.25, 0], [698.46, 261.63],
+      [880.0, 0], [783.99, 0], [698.46, 220.0], [659.25, 0],
+      [587.33, 196.0], [659.25, 0], [698.46, 0], [587.33, 261.63],
+      [523.25, 0], [440.0, 0], [523.25, 174.61], [0, 0],
+      [523.25, 174.61], [587.33, 0], [659.25, 0], [698.46, 233.08],
+      [783.99, 0], [880.0, 0], [932.33, 261.63], [880.0, 0],
+      [783.99, 196.0], [698.46, 0], [659.25, 261.63], [587.33, 0],
+      [523.25, 174.61], [698.46, 0], [698.46, 0], [0, 0],
+    ],
+  },
+  {
+    id: 'route101',
+    name: 'Route 101',
+    tempoMs: 210,
+    leadType: 'square',
+    notes: [
+      [523.25, 130.81], [659.25, 0], [783.99, 196.0], [659.25, 0],
+      [880.0, 174.61], [783.99, 0], [659.25, 130.81], [587.33, 0],
+      [523.25, 130.81], [587.33, 0], [659.25, 196.0], [783.99, 0],
+      [659.25, 164.81], [587.33, 0], [523.25, 130.81], [0, 0],
+      [783.99, 196.0], [880.0, 0], [987.77, 246.94], [880.0, 0],
+      [783.99, 174.61], [698.46, 0], [659.25, 130.81], [587.33, 0],
+      [523.25, 174.61], [659.25, 0], [783.99, 196.0], [587.33, 0],
+      [523.25, 130.81], [523.25, 0], [0, 0], [0, 0],
+    ],
+  },
+  {
+    id: 'petalburg',
+    name: 'Petalburg City',
+    tempoMs: 250,
+    leadType: 'triangle',
+    notes: [
+      [392.0, 196.0], [493.88, 0], [587.33, 0], [783.99, 293.66],
+      [739.99, 0], [659.25, 0], [587.33, 246.94], [493.88, 0],
+      [523.25, 261.63], [587.33, 0], [659.25, 0], [587.33, 196.0],
+      [493.88, 0], [440.0, 0], [392.0, 196.0], [0, 0],
+      [587.33, 146.83], [659.25, 0], [739.99, 0], [783.99, 196.0],
+      [880.0, 0], [783.99, 0], [659.25, 261.63], [587.33, 0],
+      [493.88, 196.0], [587.33, 0], [440.0, 220.0], [493.88, 0],
+      [392.0, 196.0], [392.0, 0], [0, 0], [0, 0],
+    ],
+  },
+  {
+    id: 'pokecenter',
+    name: 'Pokémon Center',
+    tempoMs: 220,
+    leadType: 'triangle',
+    notes: [
+      [659.25, 130.81], [659.25, 0], [783.99, 196.0], [659.25, 0],
+      [587.33, 174.61], [523.25, 0], [587.33, 196.0], [0, 0],
+      [587.33, 146.83], [587.33, 0], [698.46, 196.0], [587.33, 0],
+      [523.25, 130.81], [493.88, 0], [523.25, 130.81], [0, 0],
+      [659.25, 130.81], [783.99, 0], [880.0, 220.0], [783.99, 0],
+      [698.46, 174.61], [659.25, 0], [587.33, 196.0], [0, 0],
+      [523.25, 174.61], [587.33, 0], [659.25, 196.0], [783.99, 0],
+      [523.25, 130.81], [523.25, 0], [0, 0], [0, 0],
+    ],
+  },
+  {
+    id: 'gym',
+    name: 'Gym Battle',
+    tempoMs: 165,
+    leadType: 'square',
+    notes: [
+      [440.0, 110.0], [440.0, 0], [523.25, 130.81], [440.0, 0],
+      [587.33, 146.83], [523.25, 0], [493.88, 123.47], [440.0, 0],
+      [659.25, 164.81], [587.33, 0], [523.25, 130.81], [493.88, 0],
+      [440.0, 110.0], [392.0, 98.0], [440.0, 110.0], [0, 0],
+      [659.25, 164.81], [659.25, 0], [783.99, 196.0], [659.25, 0],
+      [880.0, 220.0], [783.99, 0], [698.46, 174.61], [659.25, 0],
+      [587.33, 146.83], [523.25, 0], [493.88, 123.47], [587.33, 0],
+      [440.0, 110.0], [440.0, 0], [0, 0], [0, 0],
+    ],
+  },
 ];
 
 function playBgmNote(freq, duration, type, volume) {
@@ -75,7 +119,7 @@ function playBgmNote(freq, duration, type, volume) {
   osc.frequency.setValueAtTime(freq, now);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   osc.connect(gain);
@@ -89,19 +133,23 @@ export function startBgm() {
   if (bgmTimer || !sfxEnabled) return;
   getContext();
 
+  const track =
+    BGM_TRACKS.find((t) => t.id === currentTrackId) || BGM_TRACKS[0];
+  const leadVol = track.leadType === 'square' ? 0.014 : 0.024;
+
   const tick = () => {
     if (!sfxEnabled) {
       stopBgm();
       return;
     }
-    const [lead, bass] = TOWN_MELODY[bgmStep % TOWN_MELODY.length];
-    if (lead) playBgmNote(lead, 0.25, 'triangle', 0.024);
-    if (bass) playBgmNote(bass, 0.52, 'sine', 0.02);
-    bgmStep = (bgmStep + 1) % TOWN_MELODY.length;
+    const [lead, bass] = track.notes[bgmStep % track.notes.length];
+    if (lead) playBgmNote(lead, (track.tempoMs / 1000) * 0.9, track.leadType, leadVol);
+    if (bass) playBgmNote(bass, (track.tempoMs / 1000) * 1.8, 'sine', 0.02);
+    bgmStep = (bgmStep + 1) % track.notes.length;
   };
 
   tick();
-  bgmTimer = window.setInterval(tick, 270);
+  bgmTimer = window.setInterval(tick, track.tempoMs);
 }
 
 export function stopBgm() {
@@ -110,6 +158,18 @@ export function stopBgm() {
     bgmTimer = null;
   }
   bgmStep = 0;
+}
+
+export function setBgmTrack(trackId) {
+  currentTrackId = trackId;
+  if (sfxEnabled) {
+    stopBgm();
+    startBgm();
+  }
+}
+
+export function getBgmTrack() {
+  return currentTrackId;
 }
 
 export function setSfxEnabled(enabled) {

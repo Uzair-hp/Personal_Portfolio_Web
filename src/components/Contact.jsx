@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import DialogueBox from './DialogueBox';
 import SectionHeading from './SectionHeading';
-import { playSave, playSelect } from '../utils/sound';
+import { playBlip, playError, playSave, playSelect } from '../utils/sound';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -50,12 +50,14 @@ export default function Contact({ profile }) {
     e.preventDefault();
     const { errors, cleaned } = validate();
     if (Object.keys(errors).length > 0) {
+      playError();
       setFieldErrors(errors);
       setStatus('error');
       setErrorMessage('Please fix the highlighted fields above.');
       return;
     }
 
+    playSelect();
     setStatus('sending');
     setErrorMessage('');
 
@@ -86,6 +88,7 @@ export default function Contact({ profile }) {
         return;
       } catch (err) {
         window.clearTimeout(timeoutId);
+        playError();
         setStatus('error');
         setErrorMessage(
           err.name === 'AbortError'
@@ -195,6 +198,7 @@ export default function Contact({ profile }) {
               <button
                 type="submit"
                 disabled={status === 'sending'}
+                onMouseEnter={() => playBlip()}
                 className="pixel-btn bg-[#1E8449] px-5 py-2.5 font-pixel text-xs text-white hover:bg-[#196F3D] disabled:opacity-60"
               >
                 {status === 'sending' ? 'SAVING...' : '💾 SAVE & SEND'}
@@ -257,6 +261,7 @@ export default function Contact({ profile }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSelect()}
+                onMouseEnter={() => playBlip()}
                 className="pixel-btn bg-surface-muted px-3 py-2 font-pixel-ui text-xs font-bold text-ink hover:bg-[#FACC15] hover:text-black"
               >
                 GITHUB ↗
@@ -266,6 +271,7 @@ export default function Contact({ profile }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSelect()}
+                onMouseEnter={() => playBlip()}
                 className="pixel-btn bg-surface-muted px-3 py-2 font-pixel-ui text-xs font-bold text-ink hover:bg-[#FACC15] hover:text-black"
               >
                 LINKEDIN ↗
@@ -278,6 +284,7 @@ export default function Contact({ profile }) {
               href={profile.resumeUrl}
               download={profile.resumeFilename}
               onClick={() => playSelect()}
+              onMouseEnter={() => playBlip()}
               className="pixel-btn block w-full bg-[#C0392B] px-4 py-3 text-center font-pixel text-xs text-white hover:bg-[#A93226]"
             >
               ↓ DOWNLOAD RESUME (PDF)

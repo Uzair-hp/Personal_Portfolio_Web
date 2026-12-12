@@ -1,4 +1,4 @@
-import { playSelect } from '../utils/sound';
+import { playBlip, playSelect } from '../utils/sound';
 
 export default function Footer({ name }) {
   const scrollToTop = () => {
@@ -19,6 +19,7 @@ export default function Footer({ name }) {
         <button
           type="button"
           onClick={scrollToTop}
+          onMouseEnter={() => playBlip()}
           className="pixel-btn bg-surface-muted px-4 py-2 font-pixel text-[10px] text-ink hover:bg-gold hover:text-black"
         >
           ▲ BACK TO TOP

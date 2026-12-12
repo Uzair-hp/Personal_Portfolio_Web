@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import DialogueBox from './DialogueBox';
 import PixelPokemon, { MAIN_POKEMON } from './PixelPokemon';
-import { BGM_TRACKS, playBlip, playSelect } from '../utils/sound';
+import { BGM_TRACKS, playBlip, playSelect, playStart } from '../utils/sound';
 
 /**
  * Title Screen / Hero Section
@@ -46,7 +46,7 @@ export default function Hero({ profile, sfxOn, bgmTrack, onSelectTrack }) {
   };
 
   const handlePressStart = () => {
-    playSelect();
+    playStart();
     const target = document.getElementById('projects') || document.getElementById('about');
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -122,6 +122,7 @@ export default function Hero({ profile, sfxOn, bgmTrack, onSelectTrack }) {
                 <button
                   type="button"
                   onClick={handleSkip}
+                  onMouseEnter={() => playBlip()}
                   className="shrink-0 border-2 border-border bg-surface-muted px-2 py-1 font-pixel text-[9px] text-ink hover:bg-gold hover:text-black"
                 >
                   SKIP ▶
@@ -135,6 +136,7 @@ export default function Hero({ profile, sfxOn, bgmTrack, onSelectTrack }) {
             <button
               type="button"
               onClick={handlePressStart}
+              onMouseEnter={() => playBlip()}
               className="pixel-btn bg-[#C0392B] px-5 py-3 font-pixel text-xs text-white hover:bg-[#A93226]"
             >
               ▶ PRESS START
@@ -144,6 +146,7 @@ export default function Hero({ profile, sfxOn, bgmTrack, onSelectTrack }) {
               href={profile.resumeUrl}
               download={profile.resumeFilename}
               onClick={() => playSelect()}
+              onMouseEnter={() => playBlip()}
               className="pixel-btn bg-[#1E8449] px-5 py-3 font-pixel text-xs text-white hover:bg-[#196F3D]"
             >
               ↓ DOWNLOAD RESUME

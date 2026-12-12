@@ -1,6 +1,6 @@
 import DialogueBox from './DialogueBox';
 import SectionHeading from './SectionHeading';
-import { playSelect } from '../utils/sound';
+import { playBlip, playSelect } from '../utils/sound';
 
 function PixelProjectArtwork({ type, name }) {
   return (
@@ -152,6 +152,7 @@ export default function Projects({ projects }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSelect()}
+                  onMouseEnter={() => playBlip()}
                   className="pixel-btn inline-flex items-center gap-1.5 bg-surface-muted px-3 py-1.5 font-pixel-ui text-xs font-bold text-ink hover:bg-[#FACC15] hover:text-black"
                 >
                   <span>&lt;/&gt;</span> GITHUB REPO
@@ -164,6 +165,7 @@ export default function Projects({ projects }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playSelect()}
+                  onMouseEnter={() => playBlip()}
                   className="pixel-btn inline-flex items-center gap-1.5 bg-[#C0392B] px-3 py-1.5 font-pixel-ui text-xs font-bold text-white hover:bg-[#A93226]"
                 >
                   ▶ LIVE DEMO

@@ -234,11 +234,22 @@ export function playSelect() {
   playTone(783.99, 0.09, 'square', 0.05, 0.05);
 }
 
+export function playStart() {
+  playTone(523.25, 0.06, 'square', 0.05, 0);
+  playTone(659.25, 0.06, 'square', 0.05, 0.05);
+  playTone(783.99, 0.12, 'square', 0.055, 0.1);
+}
+
 export function playSave() {
   playTone(523.25, 0.07, 'square', 0.045, 0);
   playTone(659.25, 0.07, 'square', 0.045, 0.07);
   playTone(783.99, 0.07, 'square', 0.045, 0.14);
-  playTone(1046.5, 0.14, 'square', 0.05, 0.21);
+  playTone(1046.5, 0.16, 'square', 0.055, 0.21);
+}
+
+export function playError() {
+  playTone(220, 0.09, 'sawtooth', 0.045, 0);
+  playTone(164.81, 0.14, 'sawtooth', 0.045, 0.09);
 }
 
 /**

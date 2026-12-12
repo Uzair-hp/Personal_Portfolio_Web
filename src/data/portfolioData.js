@@ -11,7 +11,7 @@ export const portfolioData = {
     role: 'Junior Backend Developer & BSc IT Graduate',
     tagline: 'Python • FastAPI • Django • React • Open Source Contributor',
     heroIntro:
-      'A wild Backend Developer appeared! I build, test, and ship reliable Python APIs, Dockerized workflows, and clean React web apps.',
+      'Welcome to my portfolio! Explore my work below — I build, test, and ship reliable Python APIs, Dockerized workflows, and clean React web apps. Press Start or scroll down to view my projects, experience, and contact details.',
     bio: [
       'BSc IT graduate and Software Development Intern who builds, tests, and ships Python and React web applications.',
       'At BrightLant Software Solutions, I work on production business systems for attendance tracking, quotations, and invoicing — fixing calculation & PDF bugs, adding strict input validation, and verifying demo deployments before release.',

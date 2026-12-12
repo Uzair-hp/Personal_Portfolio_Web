@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { portfolioData } from './data/portfolioData';
-import { setBgmTrack, setSfxEnabled } from './utils/sound';
+import { setSfxEnabled } from './utils/sound';
 import ParallaxBackground from './components/ParallaxBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -20,7 +20,6 @@ export default function App() {
     return localStorage.getItem('rpg-theme') === 'dark';
   });
   const [sfxOn, setSfxOn] = useState(false);
-  const [bgmTrack, setBgmTrackState] = useState('littleroot');
   const [activeSection, setActiveSection] = useState('hero');
 
   // Sync dark mode class on <html>
@@ -41,15 +40,6 @@ export default function App() {
       setSfxEnabled(next);
       return next;
     });
-  };
-
-  const handleSelectTrack = (trackId) => {
-    setBgmTrackState(trackId);
-    setBgmTrack(trackId);
-    if (!sfxOn) {
-      setSfxEnabled(true);
-      setSfxOn(true);
-    }
   };
 
   // Highlight active section in GBA Start Menu on scroll
@@ -94,12 +84,7 @@ export default function App() {
       />
 
       <main className="overflow-x-clip">
-        <Hero
-          profile={portfolioData.profile}
-          sfxOn={sfxOn}
-          bgmTrack={bgmTrack}
-          onSelectTrack={handleSelectTrack}
-        />
+        <Hero profile={portfolioData.profile} />
         <About profile={portfolioData.profile} />
         <Skills skillCategories={portfolioData.skillCategories} />
         <Experience experience={portfolioData.experience} />

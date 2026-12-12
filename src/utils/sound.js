@@ -4,6 +4,7 @@
  */
 
 let audioCtx = null;
+let bgmGain = null;
 let sfxEnabled = false;
 let bgmTimer = null;
 let bgmStep = 0;
@@ -17,10 +18,20 @@ function getContext() {
       audioCtx = new AudioCtx();
     }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
+  if (audioCtx && sfxEnabled && audioCtx.state === 'suspended') {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+function getBgmGain(ctx) {
+  if (!ctx) return null;
+  if (!bgmGain) {
+    bgmGain = ctx.createGain();
+    bgmGain.connect(ctx.destination);
+  }
+  bgmGain.gain.setValueAtTime(1, ctx.currentTime);
+  return bgmGain;
 }
 
 export const BGM_TRACKS = [
@@ -109,7 +120,8 @@ export const BGM_TRACKS = [
 function playBgmNote(freq, duration, type, volume) {
   if (!sfxEnabled || !freq) return;
   const ctx = getContext();
-  if (!ctx) return;
+  const master = getBgmGain(ctx);
+  if (!ctx || !master) return;
 
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
@@ -123,7 +135,7 @@ function playBgmNote(freq, duration, type, volume) {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(master);
 
   osc.start(now);
   osc.stop(now + duration + 0.02);
@@ -158,6 +170,12 @@ export function stopBgm() {
     bgmTimer = null;
   }
   bgmStep = 0;
+  if (audioCtx && bgmGain) {
+    bgmGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  }
+  if (audioCtx && audioCtx.state === 'running') {
+    audioCtx.suspend().catch(() => {});
+  }
 }
 
 export function setBgmTrack(trackId) {

@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Day Mode: Pallet Meadow (WCAG AA checked) */
+  --bg-canvas: #e8f5e9;
+  --bg-canvas-alt: #c8e6c9;
+  --bg-surface: #fffdf5;
+  --bg-surface-muted: #f2efe4;
+  --text-ink: #1b2632;
+  --text-ink-muted: #435565;
+  --border-pixel: #2b2d42;
+  --accent-emerald: #1e8449;
+  --accent-firered: #c0392b;
+  --accent-gold: #b9770e;
+  --btn-emerald: #1e8449;
+  --btn-firered: #c0392b;
+}
+
+html.dark {
+  /* Night Mode: Mt. Moon (WCAG AA checked) */
+  --bg-canvas: #141824;
+  --bg-canvas-alt: #1d2436;
+  --bg-surface: #232b3e;
+  --bg-surface-muted: #2c364d;
+  --text-ink: #f4f6fa;
+  --text-ink-muted: #b0bcd0;
+  --border-pixel: #8d99ae;
+  --accent-emerald: #4ade80;
+  --accent-firered: #f87171;
+  --accent-gold: #facc15;
+  --btn-emerald: #1e8449;
+  --btn-firered: #c0392b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Crisp pixel rendering for sprites & pixel SVG art */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* GBA-style thick notched pixel box */
+.pixel-box {
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-pixel);
+  box-shadow:
+    0 4px 0 0 var(--border-pixel),
+    inset 0 0 0 3px var(--bg-surface-muted);
+  position: relative;
+}
+
+/* Tactile GBA button press effect */
+.pixel-btn {
+  border: 3px solid var(--border-pixel);
+  box-shadow: 0 3px 0 0 var(--border-pixel);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 var(--border-pixel);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--border-pixel);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
